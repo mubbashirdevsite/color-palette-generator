@@ -1,0 +1,394 @@
+/* ==========================================
+   CSS Variables
+========================================== */
+
+:root{
+    --primary:#6366f1;
+    --primary-hover:#4f46e5;
+    --success:#22c55e;
+
+    --bg1:#0f172a;
+    --bg2:#312e81;
+    --bg3:#1d4ed8;
+
+    --white:#ffffff;
+    --text:#e2e8f0;
+    --muted:#cbd5e1;
+
+    --glass:rgba(255,255,255,.12);
+    --border:rgba(255,255,255,.18);
+
+    --radius:20px;
+    --shadow:0 20px 45px rgba(0,0,0,.35);
+
+    --transition:.3s ease;
+}
+
+/* ==========================================
+   Reset
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:Arial, Helvetica, sans-serif;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+
+    background:linear-gradient(
+        -45deg,
+        var(--bg1),
+        var(--bg2),
+        var(--bg3),
+        #2563eb
+    );
+
+    background-size:400% 400%;
+
+    animation:gradientAnimation 12s ease infinite;
+
+}
+
+/* ==========================================
+   Animated Background
+========================================== */
+
+@keyframes gradientAnimation{
+
+    0%{
+
+        background-position:0% 50%;
+
+    }
+
+    50%{
+
+        background-position:100% 50%;
+
+    }
+
+    100%{
+
+        background-position:0% 50%;
+
+    }
+
+}
+
+/* ==========================================
+   Container
+========================================== */
+
+.container{
+
+    width:100%;
+
+    max-width:1200px;
+
+    background:var(--glass);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    border:1px solid var(--border);
+
+    border-radius:var(--radius);
+
+    padding:35px;
+
+    box-shadow:var(--shadow);
+
+}
+
+/* ==========================================
+   Header
+========================================== */
+
+.header{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
+}
+
+.header h1{
+
+    color:var(--white);
+
+    margin-bottom:10px;
+
+}
+
+.header p{
+
+    color:var(--muted);
+
+}
+
+/* ==========================================
+   Preview
+========================================== */
+
+.preview-section{
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    gap:15px;
+
+    margin-bottom:35px;
+
+}
+
+.preview-box{
+
+    width:180px;
+
+    height:180px;
+
+    border-radius:20px;
+
+    border:4px solid rgba(255,255,255,.25);
+
+    box-shadow:0 15px 30px rgba(0,0,0,.25);
+
+    transition:var(--transition);
+
+}
+
+#previewHex{
+
+    color:var(--white);
+
+    letter-spacing:2px;
+
+}
+
+/* ==========================================
+   Palette Grid
+========================================== */
+
+.palette{
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+
+    gap:20px;
+
+    margin-bottom:30px;
+
+}
+
+/* ==========================================
+   Color Card
+========================================== */
+
+.color-card{
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    cursor:pointer;
+
+    transition:var(--transition);
+
+}
+
+.color-card:hover{
+
+    transform:translateY(-8px);
+
+}
+
+.color-box{
+
+    height:180px;
+
+}
+
+.color-info{
+
+    padding:18px;
+
+    text-align:center;
+
+}
+
+.color-info h3{
+
+    color:var(--white);
+
+    margin-bottom:15px;
+
+}
+
+.copy-btn{
+
+    width:100%;
+
+    border:none;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    background:var(--primary);
+
+    color:var(--white);
+
+    font-weight:bold;
+
+    transition:var(--transition);
+
+}
+
+.copy-btn:hover{
+
+    background:var(--primary-hover);
+
+}
+
+/* ==========================================
+   Bottom Buttons
+========================================== */
+
+.button-group{
+
+    display:flex;
+
+    gap:20px;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+}
+
+.button-group button{
+
+    border:none;
+
+    cursor:pointer;
+
+    padding:14px 24px;
+
+    border-radius:12px;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    color:var(--white);
+
+    background:var(--primary);
+
+    transition:var(--transition);
+
+}
+
+.button-group button:hover{
+
+    background:var(--primary-hover);
+
+    transform:translateY(-3px);
+
+}
+
+/* ==========================================
+   Copy Message
+========================================== */
+
+.copy-message{
+
+    text-align:center;
+
+    margin-top:20px;
+
+    color:var(--success);
+
+    font-weight:bold;
+
+    min-height:24px;
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media(max-width:768px){
+
+    .preview-box{
+
+        width:150px;
+
+        height:150px;
+
+    }
+
+}
+
+@media(max-width:600px){
+
+    .container{
+
+        padding:25px;
+
+    }
+
+    .button-group{
+
+        flex-direction:column;
+
+    }
+
+    .button-group button{
+
+        width:100%;
+
+    }
+
+    .palette{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .preview-box{
+
+        width:130px;
+
+        height:130px;
+
+    }
+
+    .header h1{
+
+        font-size:1.8rem;
+
+    }
+
+}
